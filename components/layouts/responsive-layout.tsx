@@ -1,35 +1,36 @@
-"use client";
+import React from "react";
+import type { GitHubRepo } from "@/components/projects";
+import type { GalleryImage } from "@/lib/gallery";
+import { Navbar } from "@/components/portfolio/navbar";
+import { HeroSection } from "@/components/portfolio/hero-section";
+import { AboutSection } from "@/components/portfolio/about-section";
+import { SkillsSection } from "@/components/portfolio/skills-section";
+import { ProjectsSection } from "@/components/portfolio/projects-section";
+import { GitHubStatsSection } from "@/components/portfolio/github-section";
+import { ExperienceSection } from "@/components/portfolio/experience-section";
+import { ContactSection } from "@/components/portfolio/contact-section";
+import { Footer } from "@/components/portfolio/footer";
 
-import React, { useState, useEffect } from "react";
-import { DesktopLayout } from "./desktop-layout";
-import { MobileLayout } from "./mobile-layout";
-import { TabletLayout } from "./tablet-layout";
-import { GitHubRepo } from "@/components/projects";
-import { GalleryImage } from "@/lib/gallery";
-
-export function ResponsiveLayout({ projects, galleryImages }: { projects: GitHubRepo[], galleryImages: GalleryImage[] }) {
-    const [mounted, setMounted] = useState(false);
-    const [width, setWidth] = useState(0);
-
-    useEffect(() => {
-        setMounted(true);
-        setWidth(window.innerWidth);
-
-        const handleResize = () => setWidth(window.innerWidth);
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    // Prevent hydration mismatch by rendering nothing (or a skeleton) on the server
-    if (!mounted) {
-        return null; // Or a simple loader
-    }
-
-    if (width < 768) {
-        return <MobileLayout projects={projects} galleryImages={galleryImages} />;
-    } else if (width <= 1024) {
-        return <TabletLayout projects={projects} galleryImages={galleryImages} />;
-    } else {
-        return <DesktopLayout projects={projects} galleryImages={galleryImages} />;
-    }
+export function ResponsiveLayout({
+  projects,
+  galleryImages,
+}: {
+  projects: GitHubRepo[];
+  galleryImages: GalleryImage[];
+}) {
+  return (
+    <div className="min-h-screen flex flex-col bg-[#E5E8CE] text-[#263329]">
+      <Navbar />
+      <main className="flex-1">
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection projects={projects} />
+        <GitHubStatsSection repos={projects} />
+        <ExperienceSection galleryImages={galleryImages} />
+        <ContactSection />
+      </main>
+      <Footer />
+    </div>
+  );
 }

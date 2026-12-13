@@ -1,36 +1,56 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { SparklesCore } from "@/components/ui/sparkles";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-    title: "Nihal | Portfolio",
-    description: "Building digital products, brands, and experiences.",
+  title: "Muhammed Nihal KP — AI & Data Science Developer",
+  description:
+    "Portfolio of Muhammed Nihal KP, an AI & Data Engineering developer building computer vision pipelines, intelligent systems, and full-stack software products.",
+  keywords: [
+    "Muhammed Nihal KP",
+    "AI Developer",
+    "Data Science",
+    "Machine Learning",
+    "Computer Vision",
+    "Next.js",
+    "Python",
+    "Portfolio",
+  ],
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: Readonly<{
-    children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
-    return (
-        <html lang="en">
-            <body className={`${inter.className} antialiased bg-black text-white`}>
-                <div className="fixed inset-0 pointer-events-none z-[-1]">
-                    <SparklesCore
-                        id="tsparticlesglobal"
-                        background="transparent"
-                        minSize={0.6}
-                        maxSize={1.4}
-                        particleDensity={100}
-                        className="w-full h-full"
-                        particleColor="#FFFFFF"
-                    />
-                </div>
-                {children}
-            </body>
-        </html>
-    );
+  return (
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#E5E8CE] text-[#263329] font-sans antialiased selection:bg-[#789575] selection:text-white">
+        {children}
+      </body>
+    </html>
+  );
 }

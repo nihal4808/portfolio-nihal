@@ -1,38 +1,123 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import InfiniteGallery from "@/components/ui/3d-gallery-photography";
-import { GalleryImage } from "@/lib/gallery";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import type { GalleryImage } from "@/lib/gallery";
 
 export default function GalleryDemo({ images }: { images: GalleryImage[] }) {
-    const [isMobile, setIsMobile] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-    useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 768);
-        checkMobile();
-        window.addEventListener("resize", checkMobile);
-        return () => window.removeEventListener("resize", checkMobile);
-    }, []);
+  useEffect(() => {
+    if (selectedIndex === null) return;
 
-    return (
-        <div className="relative w-full h-full min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[800px] overflow-hidden rounded-3xl border border-white/10 mt-16 group">
-            <InfiniteGallery
-                images={images}
-                speed={isMobile ? 0.8 : 1.2}
-                zSpacing={isMobile ? 1.5 : 3}
-                visibleCount={isMobile ? 6 : 12}
-                falloff={{ near: 0.8, far: isMobile ? 8 : 14 }}
-                className="absolute inset-0 w-full h-full"
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedIndex(null);
+      if (e.key === "ArrowRight") {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev + 1) % images.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setSelectedIndex((prev) =>
+          prev === null ? null : (prev - 1 + images.length) % images.length
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedIndex, images.length]);
+
+  const activeImage =
+    selectedIndex !== null ? images[selectedIndex] : undefined;
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        {images.map((image, idx) => (
+          <button
+            key={image.src}
+            type="button"
+            onClick={() => setSelectedIndex(idx)}
+            aria-label={`View photo ${idx + 1}`}
+            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 bg-[#1C261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
+          >
+            <Image
+              src={image.src}
+              alt={`Photography frame ${idx + 1}`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="absolute inset-0 pointer-events-none flex items-center justify-center text-center px-4 mix-blend-exclusion text-white">
-                <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl lg:text-7xl tracking-tighter">
-                    <span className="italic relative drop-shadow-[0_0_15px_rgba(255,255,255,0.8)]">GALLERY <span className="opacity-50 text-xs sm:text-base md:text-xl block mt-1 md:mt-2 tracking-widest uppercase font-sans font-bold">Photography & Artifacts</span></span>
-                </h2>
+            <div className="absolute inset-0 bg-[#263329]/20 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+          </button>
+        ))}
+      </div>
+
+      {activeImage && selectedIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo ${selectedIndex + 1} of ${images.length}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#263329]/90 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl rounded-2xl border border-[#CDD4B9]/30 bg-[#1C261E] p-3 sm:p-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3 text-xs font-mono text-[#CDD4B9]">
+              <span>
+                Frame {selectedIndex + 1} / {images.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedIndex(null)}
+                aria-label="Close photo preview"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white hover:bg-[#789575]"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
-            <div className="absolute bottom-6 left-0 right-0 text-center font-mono uppercase text-[10px] sm:text-xs font-semibold px-4 text-white/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <p>{isMobile ? "Swipe to explore" : "Use mouse wheel, arrow keys, or touch to navigate"}</p>
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-black/30">
+              <Image
+                src={activeImage.src}
+                alt={`Photography frame ${selectedIndex + 1}`}
+                fill
+                sizes="(max-width: 1024px) 95vw, 896px"
+                className="object-contain"
+              />
             </div>
+
+            <div className="mt-3 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedIndex(
+                    (selectedIndex - 1 + images.length) % images.length
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-[#789575]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedIndex((selectedIndex + 1) % images.length)
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:bg-[#789575]"
+              >
+                Next
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
-    );
+      )}
+    </div>
+  );
 }
