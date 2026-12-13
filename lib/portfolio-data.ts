@@ -21,13 +21,26 @@ export interface ProjectMeta {
     | "web";
 }
 
-export interface ActivityItem {
-  period: string;
-  role: string;
+export type CredentialCategory =
+  | "Professional Experience"
+  | "Technical Certifications"
+  | "Workshops & Training"
+  | "Leadership & Activities";
+
+export interface CredentialItem {
+  id: string;
+  credentialNumber: string;
+  title: string;
   organization: string;
-  type: "Education" | "Technical Focus" | "System Engineering";
-  description: string;
-  highlights: string[];
+  location?: string;
+  recipient: string;
+  dateLabel: string;
+  category: CredentialCategory;
+  shortDescription: string;
+  fullDescription: string;
+  skills: string[];
+  signatory: string;
+  tone: "dark" | "light";
 }
 
 export const PROFILE = {
@@ -71,6 +84,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     description:
       "Computer vision detection, segmentation, depth estimation, and applied ML.",
     items: [
+      "Deep Learning",
       "YOLOv8",
       "YOLOv8-Seg",
       "MiDaS",
@@ -105,7 +119,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Development Tools",
     description:
       "Cross-platform frameworks, model export, version control, and cloud deployment.",
-    items: ["Flutter", "ONNX", "Git", "GitHub", "Vercel", "Render"],
+    items: ["Power BI", "Flutter", "ONNX", "Git", "GitHub", "Vercel", "Render"],
   },
 ];
 
@@ -244,41 +258,83 @@ export const HIDDEN_SHOWCASE_REPOS = new Set([
   "GIGO",
 ]);
 
-export const ACTIVITIES_AND_EXPERIENCE: ActivityItem[] = [
+/**
+ * Verified credentials extracted directly from documents in public/certificate.
+ * Every title, organization, date, credential ID, and signatory is verified
+ * against the original source document without fabricating missing fields.
+ */
+export const VERIFIED_CREDENTIALS: CredentialItem[] = [
   {
-    period: "Final Year · B.Tech",
-    role: "B.Tech Artificial Intelligence & Data Science",
-    organization: "MES College of Engineering, Kuttippuram",
-    type: "Education",
-    description:
-      "Pursuing undergraduate engineering studies in Artificial Intelligence & Data Science, focusing on applied machine learning, computer vision, and full-stack software development.",
-    highlights: [
-      "Applied computer vision development in multi-task road anomaly detection and severity estimation",
-      "End-to-end engineering across Python ML pipelines, databases, and full-stack web delivery",
-    ],
+    id: "zoople-internship",
+    credentialNumber: "CRED-01 · INTERNSHIP",
+    title: "Deep Learning & Power BI Internship",
+    organization: "Zoople Technologies Pvt Ltd",
+    location: "Cochin, Kerala, India",
+    recipient: "Muhammed Nihal K P",
+    dateLabel: "June 2026 (Issued 27 Jul 2026)",
+    category: "Professional Experience",
+    shortDescription:
+      "Completed an intensive industry internship focused on Deep Learning and Power BI analytics from 01 June to 30 June 2026.",
+    fullDescription:
+      "Successfully completed a one-month internship in Deep Learning & Power BI with Zoople Technologies Pvt Ltd from 01 June 2026 to 30 June 2026, recognized for dedication, enthusiasm to learn, and professional discipline.",
+    skills: ["Deep Learning", "Power BI", "Data Analytics", "Applied ML"],
+    signatory: "Drisya Vijay · HR Manager",
+    tone: "dark",
   },
   {
-    period: "Core Focus",
-    role: "Computer Vision & Intelligent Systems",
-    organization: "Applied AI Development",
-    type: "Technical Focus",
-    description:
-      "Building practical perception and AI workflows that unite object detection, segmentation, depth estimation, and interactive evaluation tools.",
-    highlights: [
-      "Integrated YOLOv8, YOLOv8-Seg, and MiDaS into unified FastAPI and Streamlit interfaces",
-      "Designed AI-assisted workflows including victim detection prioritization and conversational tutoring",
+    id: "kerala-police-cfr",
+    credentialNumber: "CRED-02 · CYBER DIVISION",
+    title: "Cyber First Responder Programme",
+    organization: "Kerala Police · Cyber Operations",
+    location: "Kerala, India",
+    recipient: "Muhammed Nihal KP",
+    dateLabel: "Verified Credential",
+    category: "Technical Certifications",
+    shortDescription:
+      "Recognized by Kerala Police Cyber Division for completing the Cyber First Responder Awareness Programme and taking the Cyber Safety Pledge.",
+    fullDescription:
+      "Awarded by Kerala Police in recognition of completing the Cyber First Responder Awareness Programme under the Community Led Initiative for Cyber Resilient Keralam (CLiCK) and committing to the Cyber Safety Pledge.",
+    skills: [
+      "Cyber Safety",
+      "Cyber First Response",
+      "Digital Resilience",
+      "Security Awareness",
     ],
+    signatory: "ADGP Cyber Operations & DGP, State Police Chief",
+    tone: "light",
   },
   {
-    period: "Product Engineering",
-    role: "Full-Stack Web & Cross-Platform Systems",
-    organization: "Open-Source Software Builds",
-    type: "System Engineering",
-    description:
-      "Engineering responsive web platforms, real-time multiplayer applications, and cross-platform mobile-to-PC software systems.",
-    highlights: [
-      "Built offline-first analytics platforms with Next.js, TypeScript, Prisma, and SQLite",
-      "Connected Flutter mobile controllers with Python engines and synced web apps via Firebase",
-    ],
+    id: "neurobots-agentic-ai",
+    credentialNumber: "ID · NEU896BOTS",
+    title: "Agentic AI Workshop",
+    organization: "Neurobots · Global Robotics Championship",
+    location: "IIT Palakkad",
+    recipient: "Muhammed Nihal KP",
+    dateLabel: "17 January 2026",
+    category: "Workshops & Training",
+    shortDescription:
+      "Completed the hands-on Agentic AI Workshop hosted during the Neurobots Global Robotics Championship 2026 at IIT Palakkad.",
+    fullDescription:
+      "Successfully completed and actively participated in the Agentic AI Workshop organized by Neurobots (Global Robotics Championship 2026) held on 17 January 2026 at IIT Palakkad.",
+    skills: ["Agentic AI", "Autonomous Workflows", "Applied AI"],
+    signatory: "Janvi Jyoti · CEO",
+    tone: "light",
+  },
+  {
+    id: "neurobots-hackathon-novaa",
+    credentialNumber: "ID · NEU528BOTS",
+    title: "Neurobots Hackathon — Team NOVAA",
+    organization: "Neurobots · Global Robotics Championship",
+    location: "IIT Palakkad",
+    recipient: "Muhammed Nihal KP",
+    dateLabel: "17 January 2026",
+    category: "Leadership & Activities",
+    shortDescription:
+      "Competed as a member of Team NOVAA in the Neurobots Hackathon held on 17 January 2026 at IIT Palakkad.",
+    fullDescription:
+      "Successfully participated in the Neurobots Hackathon (Global Robotics Championship 2026) held on 17 January 2026 at IIT Palakkad as a valued member of Team NOVAA.",
+    skills: ["Team NOVAA", "Hackathon Prototyping", "Collaborative Engineering"],
+    signatory: "Janvi Jyoti · CEO",
+    tone: "dark",
   },
 ];
