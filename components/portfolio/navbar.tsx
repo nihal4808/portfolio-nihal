@@ -1,20 +1,20 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Github, Linkedin, Menu, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const [activeSection, setActiveSection] = useState<string>("about");
+  const [activeSection, setActiveSection] = useState<string>("hero");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 36);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -22,7 +22,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["hero", ...NAV_ITEMS.map((item) => item.id)];
+    const sectionIds = ["hero", ...NAV_ITEMS.map((item) => item.id), "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -61,37 +61,48 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 sm:px-6 pt-2.5 sm:pt-3 pointer-events-none">
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full transition-colors duration-300",
+        scrolled
+          ? "bg-[#E5E8CE]/92 backdrop-blur-sm"
+          : "bg-transparent"
+      )}
+    >
       <nav
         aria-label="Primary Navigation"
-        className={cn(
-          "pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-3.5 sm:px-5 py-2 transition-all duration-300",
-          scrolled
-            ? "bg-[#F1F2E5]/94 border-[#CDD4B9] shadow-[0_8px_24px_-12px_rgba(38,51,41,0.16)] backdrop-blur-md"
-            : "bg-[#F1F2E5]/85 border-[#CDD4B9]/85 backdrop-blur-sm"
-        )}
+        className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14 py-5"
       >
-        {/* Brand */}
+        {/* Left: Simple Geometric Monogram */}
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick("hero");
           }}
-          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-lg"
+          aria-label={PROFILE.name}
+          className="group inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-md"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#263329] text-xs font-bold text-white transition-colors duration-200 group-hover:bg-[#789575]">
-            {PROFILE.monogram}
-          </span>
-          <div className="flex items-baseline gap-2">
-            <span className="text-sm font-semibold tracking-tight text-[#263329] leading-none">
-              {PROFILE.name}
-            </span>
-          </div>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="text-[#263329] transition-colors duration-200 group-hover:text-[#789575]"
+          >
+            <path
+              d="M5 19V5L19 19V5"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          </svg>
         </a>
 
-        {/* Desktop & Tablet Links */}
-        <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
+        {/* Centre: Minimal Navigation Links */}
+        <ul className="hidden md:flex items-center gap-8 lg:gap-11">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -103,68 +114,37 @@ export function Navbar() {
                     handleNavClick(item.id);
                   }}
                   className={cn(
-                    "relative px-2.5 lg:px-3 py-1.5 text-[13px] font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]",
+                    "relative py-1 text-[13px] font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-sm",
                     isActive
                       ? "text-[#263329]"
-                      : "text-[#657264] hover:text-[#263329]"
+                      : "text-[#263329]/65 hover:text-[#263329]"
                   )}
                 >
+                  {item.label}
                   {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 400,
-                        damping: 34,
-                        duration: prefersReducedMotion ? 0 : undefined,
-                      }}
-                      className="absolute inset-0 -z-10 rounded-lg bg-[#E5E8CE] border border-[#CDD4B9]"
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-px bg-[#789575]"
                     />
                   )}
-                  <span className="relative flex items-center gap-1.5">
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#789575]"
-                      />
-                    )}
-                    {item.label}
-                  </span>
                 </a>
               </li>
             );
           })}
         </ul>
 
-        {/* Socials + CTA + Mobile Toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <a
-            href={PROFILE.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/60 text-[#263329] transition-colors duration-200 hover:border-[#789575] hover:bg-[#789575] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
-          >
-            <Github className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={PROFILE.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/60 text-[#263329] transition-colors duration-200 hover:border-[#789575] hover:bg-[#789575] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
-          >
-            <Linkedin className="h-3.5 w-3.5" />
-          </a>
+        {/* Right: Minimal Get in Touch Action + Mobile Trigger */}
+        <div className="flex items-center gap-3">
           <a
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick("contact");
             }}
-            className="hidden lg:inline-flex items-center rounded-lg bg-[#789575] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#647F61] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
+            className="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium tracking-wide text-[#263329] transition-colors duration-200 hover:text-[#789575] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-sm"
           >
-            Get in Touch
+            <span>Get in Touch</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </a>
 
           <button
@@ -174,18 +154,18 @@ export function Navbar() {
             aria-label={
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
-            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/70 text-[#263329] transition-colors hover:border-[#789575]"
+            className="inline-flex md:hidden h-9 w-9 items-center justify-center text-[#263329] transition-colors hover:text-[#789575] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-md"
           >
             {mobileOpen ? (
-              <X className="h-4 w-4" />
+              <X className="h-5 w-5" />
             ) : (
-              <Menu className="h-4 w-4" />
+              <Menu className="h-5 w-5" />
             )}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -193,7 +173,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-[#CDD4B9] bg-[#F1F2E5]/98 p-3.5 shadow-lg backdrop-blur-md md:hidden"
+            className="border-t border-[#263329]/12 bg-[#E5E8CE]/98 px-6 pb-6 pt-3 backdrop-blur-sm md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -207,51 +187,28 @@ export function Navbar() {
                         handleNavClick(item.id);
                       }}
                       className={cn(
-                        "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-[#E5E8CE] text-[#263329] border border-[#CDD4B9]"
-                          : "text-[#657264] hover:bg-[#E5E8CE]/60 hover:text-[#263329]"
+                        "flex items-center justify-between py-2.5 text-sm font-medium transition-colors",
+                        isActive ? "text-[#789575]" : "text-[#263329]"
                       )}
                     >
                       <span>{item.label}</span>
-                      {isActive && (
-                        <span className="h-2 w-2 rounded-full bg-[#789575]" />
-                      )}
                     </a>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-3 flex items-center justify-between border-t border-[#CDD4B9] pt-3">
-              <div className="flex items-center gap-2">
-                <a
-                  href={PROFILE.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE] text-[#263329]"
-                >
-                  <Github className="h-4 w-4" />
-                </a>
-                <a
-                  href={PROFILE.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE] text-[#263329]"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-              </div>
+
+            <div className="mt-3 border-t border-[#263329]/12 pt-4">
               <a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick("contact");
                 }}
-                className="inline-flex items-center rounded-lg bg-[#789575] px-4 py-2 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#263329] hover:text-[#789575]"
               >
-                Get in Touch
+                <span>Get in Touch</span>
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </motion.div>

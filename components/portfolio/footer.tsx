@@ -32,6 +32,12 @@ export function Footer() {
               {item.label}
             </a>
           ))}
+          <a
+            href="#contact"
+            className="text-xs font-medium text-[#657264] transition-colors hover:text-[#263329]"
+          >
+            Contact
+          </a>
         </nav>
 
         <div className="flex items-center gap-5 text-xs font-medium text-[#657264]">
