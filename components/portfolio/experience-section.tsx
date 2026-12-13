@@ -3,9 +3,15 @@
 import React from "react";
 import { Cpu, GraduationCap, Layers, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ACTIVITIES_AND_EXPERIENCE, type ActivityItem } from "@/lib/portfolio-data";
+import {
+  ACTIVITIES_AND_EXPERIENCE,
+  type ActivityItem,
+} from "@/lib/portfolio-data";
 
-const TYPE_ICONS: Record<ActivityItem["type"], React.ComponentType<{ className?: string }>> = {
+const TYPE_ICONS: Record<
+  ActivityItem["type"],
+  React.ComponentType<{ className?: string }>
+> = {
   Education: GraduationCap,
   "Technical Focus": Cpu,
   "System Engineering": Layers,
@@ -23,10 +29,14 @@ export function ExperienceSection() {
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#657264]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#789575]" />
-                04 / Experience &amp; Activities
+                04 / Experience &amp; Education
               </div>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#263329]">
-                Education, technical focus, and system engineering.
+              <h2 className="font-display text-4xl sm:text-5xl leading-[0.96] tracking-[0.015em] text-[#263329]">
+                ACADEMIC &amp;{" "}
+                <span className="font-serif italic font-normal lowercase tracking-tight text-[#789575]">
+                  engineering
+                </span>{" "}
+                FOCUS.
               </h2>
             </div>
             <p className="text-sm text-[#657264] max-w-sm leading-relaxed">

@@ -120,11 +120,11 @@ function ProjectVisualHeader({
   return (
     <div
       className={cn(
-        "relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#CDD4B9] bg-[#263329] p-5 flex flex-col justify-between transition-colors duration-300 group-hover:border-[#789575]/80",
+        "relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#263329]/15 bg-[#263329] p-5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-[1.01]",
         className
       )}
     >
-      {/* Subtle architectural grid */}
+      {/* Subtle blueprint grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-15"
@@ -138,33 +138,33 @@ function ProjectVisualHeader({
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[11px] text-[#E5E8CE]">
           {diagramType === "vision" && (
-            <Cpu className="h-3 w-3 text-[#789575]" />
+            <Cpu className="h-3.5 w-3.5 text-[#789575]" />
           )}
           {diagramType === "rescue" && (
-            <ShieldAlert className="h-3 w-3 text-[#789575]" />
+            <ShieldAlert className="h-3.5 w-3.5 text-[#789575]" />
           )}
           {diagramType === "tutor" && (
-            <Sparkles className="h-3 w-3 text-[#789575]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#789575]" />
           )}
           {diagramType === "analytics" && (
-            <Layers className="h-3 w-3 text-[#789575]" />
+            <Layers className="h-3.5 w-3.5 text-[#789575]" />
           )}
           {diagramType === "realtime" && (
-            <Radio className="h-3 w-3 text-[#789575]" />
+            <Radio className="h-3.5 w-3.5 text-[#789575]" />
           )}
           {(diagramType === "bridge" || diagramType === "web") && (
-            <FolderGit2 className="h-3 w-3 text-[#789575]" />
+            <FolderGit2 className="h-3.5 w-3.5 text-[#789575]" />
           )}
           {category}
         </span>
 
-        <span className="font-mono text-[10px] uppercase tracking-widest text-[#CDD4B9]/70">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-[#CDD4B9]/80">
           {title}
         </span>
       </div>
 
-      {/* Domain-specific system architecture preview */}
-      <div className="relative z-10 pt-3 transition-transform duration-300 group-hover:-translate-y-0.5">
+      {/* Domain-specific architectural schematic */}
+      <div className="relative z-10 pt-3">
         {diagramType === "vision" && (
           <div className="grid grid-cols-3 gap-2.5 w-full">
             {["YOLOv8 Det", "YOLOv8-Seg", "MiDaS Depth"].map((stage) => (
@@ -520,8 +520,12 @@ export function ProjectsSection({ projects }: { projects: GitHubRepo[] }) {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#789575]" />
                 03 / Featured Projects
               </div>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#263329]">
-                Selected AI systems, web platforms, and cross-platform builds.
+              <h2 className="font-display text-4xl sm:text-5xl leading-[0.96] tracking-[0.015em] text-[#263329]">
+                SELECTED{" "}
+                <span className="font-serif italic font-normal lowercase tracking-tight text-[#789575]">
+                  engineering
+                </span>{" "}
+                WORK.
               </h2>
             </div>
 

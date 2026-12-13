@@ -20,18 +20,22 @@ export function GitHubStatsSection({ repos }: { repos: GitHubRepo[] }) {
   return (
     <section
       id="github"
-      className="scroll-mt-24 py-16 md:py-20 px-4 sm:px-6 border-t border-[#CDD4B9]/80"
+      className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-6 border-t border-[#CDD4B9]/80"
     >
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#657264]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#789575]" />
                 Open Source &amp; GitHub
               </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263329]">
-                Live repository activity from @{PROFILE.githubUsername}
+              <h2 className="font-display text-3xl sm:text-4xl leading-[0.96] tracking-[0.015em] text-[#263329]">
+                CODE &amp;{" "}
+                <span className="font-serif italic font-normal lowercase tracking-tight text-[#789575]">
+                  repository
+                </span>{" "}
+                ACTIVITY.
               </h2>
             </div>
 
@@ -42,7 +46,7 @@ export function GitHubStatsSection({ repos }: { repos: GitHubRepo[] }) {
               className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl border border-[#CDD4B9] bg-[#F1F2E5] px-4 py-2 text-xs font-semibold text-[#263329] transition-colors hover:border-[#789575] hover:text-[#789575]"
             >
               <Github className="h-4 w-4" />
-              View GitHub Profile
+              @{PROFILE.githubUsername}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>

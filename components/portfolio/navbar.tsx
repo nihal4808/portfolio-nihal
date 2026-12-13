@@ -14,7 +14,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 20);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -61,14 +61,14 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="sticky top-0 z-50 w-full px-4 sm:px-6 pt-2.5 sm:pt-3 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
         className={cn(
-          "pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 sm:px-6 py-3 transition-all duration-300",
+          "pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-3.5 sm:px-5 py-2 transition-all duration-300",
           scrolled
-            ? "bg-[#F1F2E5]/92 border-[#CDD4B9] shadow-[0_8px_28px_-10px_rgba(38,51,41,0.14)] backdrop-blur-md"
-            : "bg-[#F1F2E5]/80 border-[#CDD4B9]/80 backdrop-blur-sm"
+            ? "bg-[#F1F2E5]/94 border-[#CDD4B9] shadow-[0_8px_24px_-12px_rgba(38,51,41,0.16)] backdrop-blur-md"
+            : "bg-[#F1F2E5]/85 border-[#CDD4B9]/85 backdrop-blur-sm"
         )}
       >
         {/* Brand */}
@@ -78,23 +78,20 @@ export function Navbar() {
             e.preventDefault();
             handleNavClick("hero");
           }}
-          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-lg"
+          className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575] rounded-lg"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#263329] text-sm font-semibold text-white transition-colors duration-200 group-hover:bg-[#789575]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#263329] text-xs font-bold text-white transition-colors duration-200 group-hover:bg-[#789575]">
             {PROFILE.monogram}
           </span>
-          <div className="flex flex-col">
+          <div className="flex items-baseline gap-2">
             <span className="text-sm font-semibold tracking-tight text-[#263329] leading-none">
               {PROFILE.name}
-            </span>
-            <span className="text-[11px] text-[#657264] mt-0.5 hidden sm:block">
-              AI &amp; Data Science
             </span>
           </div>
         </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-1">
+        {/* Desktop & Tablet Links */}
+        <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -106,7 +103,7 @@ export function Navbar() {
                     handleNavClick(item.id);
                   }}
                   className={cn(
-                    "relative md:px-2.5 lg:px-3.5 py-2 text-sm font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]",
+                    "relative px-2.5 lg:px-3 py-1.5 text-[13px] font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]",
                     isActive
                       ? "text-[#263329]"
                       : "text-[#657264] hover:text-[#263329]"
@@ -117,8 +114,8 @@ export function Navbar() {
                       layoutId="nav-active-pill"
                       transition={{
                         type: "spring",
-                        stiffness: 380,
-                        damping: 32,
+                        stiffness: 400,
+                        damping: 34,
                         duration: prefersReducedMotion ? 0 : undefined,
                       }}
                       className="absolute inset-0 -z-10 rounded-lg bg-[#E5E8CE] border border-[#CDD4B9]"
@@ -139,25 +136,25 @@ export function Navbar() {
           })}
         </ul>
 
-        {/* Socials + Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        {/* Socials + CTA + Mobile Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <a
             href={PROFILE.links.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE]/60 text-[#263329] transition-colors duration-200 hover:border-[#789575] hover:bg-[#789575] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/60 text-[#263329] transition-colors duration-200 hover:border-[#789575] hover:bg-[#789575] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
           >
-            <Github className="h-4 w-4" />
+            <Github className="h-3.5 w-3.5" />
           </a>
           <a
             href={PROFILE.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE]/60 text-[#263329] transition-colors duration-200 hover:border-[#789575] hover:bg-[#789575] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/60 text-[#263329] transition-colors duration-200 hover:border-[#789575] hover:bg-[#789575] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
           >
-            <Linkedin className="h-4 w-4" />
+            <Linkedin className="h-3.5 w-3.5" />
           </a>
           <a
             href="#contact"
@@ -165,7 +162,7 @@ export function Navbar() {
               e.preventDefault();
               handleNavClick("contact");
             }}
-            className="hidden lg:inline-flex items-center rounded-xl bg-[#789575] px-4 py-2 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#647F61] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
+            className="hidden lg:inline-flex items-center rounded-lg bg-[#789575] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white transition-colors duration-200 hover:bg-[#647F61] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
           >
             Get in Touch
           </a>
@@ -174,10 +171,16 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE]/70 text-[#263329] transition-colors hover:border-[#789575]"
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            className="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/70 text-[#263329] transition-colors hover:border-[#789575]"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
           </button>
         </div>
       </nav>
@@ -186,11 +189,11 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-[#CDD4B9] bg-[#F1F2E5]/98 p-4 shadow-lg backdrop-blur-md md:hidden"
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-[#CDD4B9] bg-[#F1F2E5]/98 p-3.5 shadow-lg backdrop-blur-md md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -204,7 +207,7 @@ export function Navbar() {
                         handleNavClick(item.id);
                       }}
                       className={cn(
-                        "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors",
+                        "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                         isActive
                           ? "bg-[#E5E8CE] text-[#263329] border border-[#CDD4B9]"
                           : "text-[#657264] hover:bg-[#E5E8CE]/60 hover:text-[#263329]"
@@ -219,14 +222,14 @@ export function Navbar() {
                 );
               })}
             </ul>
-            <div className="mt-4 flex items-center justify-between border-t border-[#CDD4B9] pt-4">
+            <div className="mt-3 flex items-center justify-between border-t border-[#CDD4B9] pt-3">
               <div className="flex items-center gap-2">
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE] text-[#263329]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE] text-[#263329]"
                 >
                   <Github className="h-4 w-4" />
                 </a>
@@ -235,16 +238,20 @@ export function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE] text-[#263329]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#CDD4B9] bg-[#E5E8CE] text-[#263329]"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
               </div>
               <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center rounded-xl bg-[#789575] px-4 py-2.5 text-xs font-semibold text-white"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick("contact");
+                }}
+                className="inline-flex items-center rounded-lg bg-[#789575] px-4 py-2 text-xs font-semibold text-white"
               >
-                Email Me
+                Get in Touch
               </a>
             </div>
           </motion.div>

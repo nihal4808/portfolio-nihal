@@ -35,8 +35,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
@@ -99,10 +100,17 @@
 }
 
 @layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+  }
+
   .surface-card {
     background-color: #F1F2E5;
     border: 1px solid #CDD4B9;
-    box-shadow: 0 1px 2px rgba(38, 51, 41, 0.04), 0 8px 24px -12px rgba(38, 51, 41, 0.08);
+    box-shadow: 0 1px 2px rgba(38, 51, 41, 0.03),
+      0 8px 24px -14px rgba(38, 51, 41, 0.07);
   }
 
   .surface-card-hover {
@@ -114,14 +122,15 @@
   .surface-card-hover:hover {
     transform: translateY(-2px);
     border-color: #789575;
-    box-shadow: 0 4px 12px rgba(38, 51, 41, 0.06), 0 16px 32px -12px rgba(38, 51, 41, 0.12);
+    box-shadow: 0 4px 12px rgba(38, 51, 41, 0.05),
+      0 16px 30px -14px rgba(38, 51, 41, 0.11);
   }
 
   .subtle-grid-bg {
     background-image:
-      linear-gradient(to right, rgba(38, 51, 41, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(38, 51, 41, 0.045) 1px, transparent 1px);
-    background-size: 40px 40px;
+      linear-gradient(to right, rgba(38, 51, 41, 0.026) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 51, 41, 0.026) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   .no-scrollbar::-webkit-scrollbar {

@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import {
+  Anton,
+  JetBrains_Mono,
+  Manrope,
+  Playfair_Display,
+} from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const anton = Anton({
   subsets: ["latin"],
   weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -47,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${anton.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#E5E8CE] text-[#263329] font-sans antialiased selection:bg-[#789575] selection:text-white">
         {children}

@@ -48,8 +48,12 @@ export function AboutSection() {
                 01 / About Me
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#263329] leading-tight">
-                Bridging machine learning research with dependable software engineering.
+              <h2 className="font-display text-4xl sm:text-5xl leading-[0.96] tracking-[0.015em] text-[#263329]">
+                <span className="block">RESEARCH</span>
+                <span className="block font-serif italic font-normal lowercase tracking-tight text-[#789575] text-4xl sm:text-[2.85rem] leading-[1.08]">
+                  into dependable
+                </span>
+                <span className="block">SOFTWARE.</span>
               </h2>
 
               <div className="space-y-4 text-base leading-relaxed text-[#657264]">
@@ -70,11 +74,10 @@ export function AboutSection() {
                 </p>
                 <p>
                   My work sits at the intersection of artificial intelligence,
-                  data science, computer vision, and full-stack software
-                  development. Rather than keeping models isolated in notebooks,
-                  I focus on building complete systems—from preprocessing and
-                  inference pipelines to clean web and cross-platform
-                  interfaces.
+                  data science, computer vision, and full-stack development.
+                  Rather than keeping models isolated in notebooks, I focus on
+                  complete systems—from preprocessing and inference pipelines to
+                  clean web and cross-platform interfaces.
                 </p>
               </div>
 
@@ -88,9 +91,7 @@ export function AboutSection() {
                     <p className="text-xs font-semibold text-[#263329]">
                       {PROFILE.institution}
                     </p>
-                    <p className="text-xs text-[#657264]">
-                      {PROFILE.degree}
-                    </p>
+                    <p className="text-xs text-[#657264]">{PROFILE.degree}</p>
                   </div>
                 </div>
 
@@ -119,7 +120,7 @@ export function AboutSection() {
                     key={area.title}
                     className="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE] text-[#789575]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE] text-[#789575]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="space-y-2">

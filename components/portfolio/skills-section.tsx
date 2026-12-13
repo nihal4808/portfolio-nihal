@@ -12,7 +12,10 @@ import {
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { SKILL_CATEGORIES } from "@/lib/portfolio-data";
 
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const CATEGORY_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
   languages: Code2,
   "ai-ml": BrainCircuit,
   web: Layout,
@@ -35,8 +38,12 @@ export function SkillsSection() {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#789575]" />
                 02 / Skills &amp; Technologies
               </div>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#263329]">
-                Technical stack across AI, web, and cross-platform systems.
+              <h2 className="font-display text-4xl sm:text-5xl leading-[0.96] tracking-[0.015em] text-[#263329]">
+                TECHNICAL{" "}
+                <span className="font-serif italic font-normal lowercase tracking-tight text-[#789575]">
+                  capability
+                </span>{" "}
+                STACK.
               </h2>
             </div>
             <p className="text-sm text-[#657264] max-w-sm leading-relaxed">

@@ -42,12 +42,12 @@ export function ContactSection() {
                   05 / Contact
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-tight">
-                  Let&apos;s build something{" "}
-                  <span className="font-serif italic font-normal text-[#E5E8CE]">
-                    meaningful
-                  </span>{" "}
-                  together.
+                <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] leading-[0.95] tracking-[0.015em] text-white">
+                  <span className="block">LET&apos;S BUILD</span>
+                  <span className="block font-serif italic font-normal lowercase tracking-tight text-[#789575]">
+                    something
+                  </span>
+                  <span className="block">MEANINGFUL.</span>
                 </h2>
 
                 <p className="max-w-xl text-base leading-relaxed text-[#CDD4B9]">

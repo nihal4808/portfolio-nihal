@@ -3,10 +3,10 @@ import { NAV_ITEMS, PROFILE } from "@/lib/portfolio-data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#CDD4B9] bg-[#E5E8CE] py-10 px-4 sm:px-6">
+    <footer className="border-t border-[#CDD4B9] bg-[#E5E8CE]/90 py-10 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#263329] text-xs font-semibold text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#263329] text-xs font-bold text-white">
             {PROFILE.monogram}
           </span>
           <div>
@@ -19,7 +19,10 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-6">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap justify-center gap-6"
+        >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
