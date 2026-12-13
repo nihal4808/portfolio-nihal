@@ -64,9 +64,9 @@ export const PROFILE = {
 
 export const NAV_ITEMS = [
   { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "gallery", label: "Gallery" },
 ] as const;
 
 export const SKILL_CATEGORIES: SkillCategory[] = [

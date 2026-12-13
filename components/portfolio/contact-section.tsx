@@ -39,7 +39,7 @@ export function ContactSection() {
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#CDD4B9]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#789575]" />
-                  06 / Contact
+                  05 / Contact
                 </div>
 
                 <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] leading-[0.95] tracking-[0.015em] text-white">
