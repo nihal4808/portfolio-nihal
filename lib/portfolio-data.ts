@@ -11,14 +11,21 @@ export interface ProjectMeta {
   summary: string;
   stack: string[];
   featured?: boolean;
-  diagramType: "vision" | "tutor" | "analytics" | "realtime" | "bridge" | "web";
+  diagramType:
+    | "vision"
+    | "rescue"
+    | "tutor"
+    | "analytics"
+    | "realtime"
+    | "bridge"
+    | "web";
 }
 
 export interface ActivityItem {
   period: string;
   role: string;
   organization: string;
-  type: "Education" | "Technical Focus" | "System Engineering" | "Visual & Creative";
+  type: "Education" | "Technical Focus" | "System Engineering";
   description: string;
   highlights: string[];
 }
@@ -28,8 +35,8 @@ export const PROFILE = {
   shortName: "Nihal",
   monogram: "N",
   role: "AI & Data Science Developer",
-  headlineRole: "AI & Data Engineering",
-  institution: "MES College of Engineering",
+  degree: "B.Tech Artificial Intelligence & Data Science",
+  institution: "MES College of Engineering, Kuttippuram",
   location: "South India",
   email: "muhamednihal190@gmail.com",
   githubUsername: "nihal4808",
@@ -54,89 +61,111 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: "languages",
     title: "Programming Languages",
-    description: "Core languages used across model pipelines, web apps, and mobile clients.",
+    description:
+      "Core languages used across ML pipelines, full-stack web apps, and mobile clients.",
     items: ["Python", "TypeScript", "JavaScript", "Dart", "HTML5", "CSS3"],
   },
   {
     id: "ai-ml",
     title: "AI & Machine Learning",
-    description: "Computer vision detection, segmentation, depth estimation, and applied ML.",
-    items: ["YOLOv8", "YOLOv8-Seg", "MiDaS", "OpenCV", "Computer Vision", "Machine Learning"],
+    description:
+      "Computer vision detection, segmentation, depth estimation, and applied ML.",
+    items: [
+      "YOLOv8",
+      "YOLOv8-Seg",
+      "MiDaS",
+      "OpenCV",
+      "MediaPipe",
+      "scikit-learn",
+    ],
   },
   {
     id: "web",
     title: "Web Development",
-    description: "Modern reactive interfaces, static/server rendering, and structured design systems.",
+    description:
+      "Modern reactive interfaces, server-rendered apps, and responsive design systems.",
     items: ["Next.js", "React", "Tailwind CSS", "Vite", "Framer Motion"],
   },
   {
     id: "backend",
     title: "Backend Development",
-    description: "API endpoints, real-time multiplayer state, and interactive data dashboards.",
-    items: ["Python APIs", "Streamlit", "Node.js", "REST APIs", "Web Audio API"],
+    description:
+      "API services, real-time multiplayer state, and interactive ML dashboards.",
+    items: ["FastAPI", "Streamlit", "Node.js", "REST APIs", "Web Audio API"],
   },
   {
     id: "databases",
     title: "Databases",
-    description: "Cloud real-time synchronization and structured local persistence.",
+    description:
+      "Cloud real-time synchronization and structured local persistence.",
     items: ["Firebase Realtime Database", "SQLite", "Prisma"],
   },
   {
     id: "tools",
     title: "Development Tools",
-    description: "Cross-platform frameworks, version control, 3D web rendering, and deployment.",
-    items: ["Flutter", "Git", "GitHub", "Vercel", "Three.js", "Render"],
+    description:
+      "Cross-platform frameworks, model export, version control, and cloud deployment.",
+    items: ["Flutter", "ONNX", "Git", "GitHub", "Vercel", "Render"],
   },
 ];
 
 /**
  * Verified metadata for repositories under github.com/nihal4808.
- * Only used to enrich live GitHub API entries with verified details from their READMEs
- * and existing portfolio descriptions; never fabricates URLs or live demos.
+ * Enriches live GitHub API entries with verified details from their repositories
+ * without fabricating screenshots, URLs, or unverified features.
  */
 export const VERIFIED_PROJECT_META: Record<string, ProjectMeta> = {
   "pothole-ai": {
     title: "Pothole AI",
     category: "AI & Computer Vision",
     summary:
-      "Hybrid multi-task deep learning framework combining YOLOv8 detection, YOLOv8-Seg segmentation, and MiDaS depth estimation into a unified pipeline for severity classification with a Streamlit dashboard.",
-    stack: ["Python", "YOLOv8", "YOLOv8-Seg", "MiDaS", "OpenCV", "Streamlit"],
+      "Multi-task road anomaly detection and severity estimation pipeline uniting YOLOv8 detection, YOLOv8-Seg segmentation, and MiDaS depth estimation with FastAPI and Streamlit interfaces.",
+    stack: ["Python", "YOLOv8", "YOLOv8-Seg", "MiDaS", "OpenCV", "FastAPI", "Streamlit"],
     featured: true,
     diagramType: "vision",
   },
+  ResQ: {
+    title: "ResQ",
+    category: "AI & Computer Vision",
+    summary:
+      "AI-based victim detection and rescue prioritization system designed to assist rapid triage and response.",
+    stack: ["AI & Computer Vision", "Victim Detection", "Rescue Prioritization"],
+    featured: true,
+    diagramType: "rescue",
+  },
   studio: {
-    title: "STUART — AI Learning Companion",
+    title: "STUART",
     category: "Full-Stack Web",
     summary:
-      "AI-powered tutoring system featuring contextual dialogue, PDF/document parsing, text-to-speech audio explanations, automated assignment evaluation, and dynamic mastery tracking.",
-    stack: ["TypeScript", "Next.js", "AI Tutoring", "Document Parsing", "TTS"],
+      "AI-powered learning companion featuring conversational tutoring, PDF/document parsing, text-to-speech audio explanations, automated assignment evaluation, and mastery progress tracking.",
+    stack: ["Next.js", "TypeScript", "OpenAI", "Firebase", "Tailwind CSS"],
     featured: true,
     diagramType: "tutor",
   },
   "Trading-Inteligence": {
-    title: "TradeMind — Trading Intelligence",
+    title: "TradeMind",
     category: "Full-Stack Web",
     summary:
-      "Offline-first trading intelligence and analytics platform combining performance journaling, roadmap-driven weekly planning, and psychology tracking.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "SQLite"],
+      "Offline-first trading intelligence and analytics platform combining a trading journal, performance charts, roadmap-driven weekly planning, and psychology tracking.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "SQLite", "Recharts"],
     featured: true,
     diagramType: "analytics",
   },
   Duno: {
-    title: "DUNO — Real-Time Card Game",
+    title: "DUNO",
     category: "Full-Stack Web",
     summary:
-      "Mobile-first 2–4 player multiplayer card game featuring 6-character room codes, session rejoin support, Web Audio API feedback, and live Firebase Realtime Database synchronization.",
-    stack: ["JavaScript", "Firebase Realtime DB", "Web Audio API", "Responsive UI"],
+      "Real-time multiplayer card game supporting 2–4 players per room with 6-character room codes, rejoin recovery, Web Audio API sound effects, and Firebase Realtime Database sync.",
+    stack: ["JavaScript", "Firebase Realtime DB", "Web Audio API", "CSS3"],
     featured: true,
     diagramType: "realtime",
   },
   Mood2Food: {
-    title: "Mood2Food Developer Portal",
+    title: "Mood2Food Portal",
     category: "Full-Stack Web",
     summary:
-      "Interactive React and Vite web application powered by a Python recommendation backend that maps user mood states to tailored food suggestions.",
-    stack: ["React", "Vite", "JavaScript", "REST API", "Python Backend"],
+      "Interactive React and Vite web frontend connected to the Mood2Food AI recommendation API for mood-based food discovery.",
+    stack: ["React", "Vite", "JavaScript", "REST API"],
     featured: false,
     diagramType: "web",
   },
@@ -144,16 +173,16 @@ export const VERIFIED_PROJECT_META: Record<string, ProjectMeta> = {
     title: "Mood2Food API",
     category: "AI & Computer Vision",
     summary:
-      "Python recommendation backend serving POST /recommend endpoints for the Mood2Food AI food recommendation platform.",
-    stack: ["Python", "REST API", "Render"],
+      "FastAPI and scikit-learn recommendation backend serving POST /recommend endpoints for the Mood2Food platform.",
+    stack: ["Python", "FastAPI", "scikit-learn", "pandas"],
     featured: false,
     diagramType: "bridge",
   },
   "gyro-ball-game": {
-    title: "Gyro-Ball Cross-Platform Engine",
+    title: "Gyro-Ball Game",
     category: "Systems & Mobile",
     summary:
-      "Cross-platform gaming architecture bridging Flutter mobile sensor controllers with a Python-based PC game engine.",
+      "Cross-platform game bridging a Flutter mobile sensor controller with a Python-based PC game engine.",
     stack: ["Python", "Flutter", "Cross-Platform"],
     featured: false,
     diagramType: "bridge",
@@ -162,8 +191,8 @@ export const VERIFIED_PROJECT_META: Record<string, ProjectMeta> = {
     title: "Multi-Theme CV Editor",
     category: "Full-Stack Web",
     summary:
-      "Browser-based resume editor with 5 switchable layouts, Cropper.js profile photo cropping, live Firebase sync, and client-side A4 PDF export via html2canvas and jsPDF.",
-    stack: ["HTML5", "CSS3", "JavaScript", "Firebase", "jsPDF", "Cropper.js"],
+      "Browser-based resume editor with 5 switchable themes, Cropper.js profile photo cropping, live Firebase sync, and client-side A4 PDF generation.",
+    stack: ["HTML5", "JavaScript", "Firebase", "jsPDF", "Cropper.js"],
     featured: false,
     diagramType: "web",
   },
@@ -176,38 +205,29 @@ export const VERIFIED_PROJECT_META: Record<string, ProjectMeta> = {
     featured: false,
     diagramType: "bridge",
   },
+  "puzzle-cam": {
+    title: "Puzzle Cam",
+    category: "AI & Computer Vision",
+    summary:
+      "Browser-based camera puzzle using MediaPipe Hands for real-time hand tracking and pinch-drag interaction.",
+    stack: ["JavaScript", "MediaPipe Hands", "Web Camera", "HTML5"],
+    featured: false,
+    diagramType: "vision",
+  },
   iftarcode: {
     title: "IftarCode",
     category: "Full-Stack Web",
     summary:
-      "Next.js and TypeScript web application deployed on Vercel.",
-    stack: ["Next.js", "TypeScript", "Vercel"],
+      "Next.js and TypeScript web application built with Tailwind CSS and Framer Motion.",
+    stack: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS"],
     featured: false,
     diagramType: "web",
-  },
-  "puzzle-cam": {
-    title: "Puzzle Cam",
-    category: "Full-Stack Web",
-    summary:
-      "Interactive browser-based camera puzzle web application.",
-    stack: ["HTML5", "JavaScript", "Web Camera"],
-    featured: false,
-    diagramType: "web",
-  },
-  "realtime-detection": {
-    title: "Realtime Detection",
-    category: "AI & Computer Vision",
-    summary:
-      "Real-time computer vision detection experiment and inference workflow.",
-    stack: ["Computer Vision", "Real-Time Inference"],
-    featured: false,
-    diagramType: "vision",
   },
 };
 
 /**
- * Repositories that are profile config or personal event templates rather than engineering showcases.
- * Kept accessible in the full GitHub count/profile, filtered from the main engineering project showcase.
+ * Repositories that are profile config, empty placeholders, or personal event demos.
+ * Kept in the overall GitHub profile count while keeping the project showcase focused.
  */
 export const HIDDEN_SHOWCASE_REPOS = new Set([
   "nihal4808",
@@ -218,54 +238,47 @@ export const HIDDEN_SHOWCASE_REPOS = new Set([
   "lotte-demo",
   "farewell",
   "portfolio-nihal",
+  "nesting-demo",
+  "realtime-detection",
+  "StudyWormhole",
+  "GIGO",
 ]);
 
 export const ACTIVITIES_AND_EXPERIENCE: ActivityItem[] = [
   {
     period: "Final Year · B.Tech",
-    role: "AI & Data Engineering Undergraduate",
-    organization: "MES College of Engineering, South India",
+    role: "B.Tech Artificial Intelligence & Data Science",
+    organization: "MES College of Engineering, Kuttippuram",
     type: "Education",
     description:
-      "Pursuing undergraduate engineering studies in Artificial Intelligence and Data Engineering, focusing on applied deep learning, computer vision, and scalable software architecture.",
+      "Pursuing undergraduate engineering studies in Artificial Intelligence & Data Science, focusing on applied machine learning, computer vision, and full-stack software development.",
     highlights: [
-      "Applied computer vision research in multi-task road anomaly detection and severity estimation",
-      "Hands-on system design across Python ML pipelines, databases, and full-stack web delivery",
+      "Applied computer vision development in multi-task road anomaly detection and severity estimation",
+      "End-to-end engineering across Python ML pipelines, databases, and full-stack web delivery",
     ],
   },
   {
     period: "Core Focus",
-    role: "Computer Vision & Multi-Task AI Systems",
-    organization: "Independent Research & Engineering",
+    role: "Computer Vision & Intelligent Systems",
+    organization: "Applied AI Development",
     type: "Technical Focus",
     description:
-      "Designing end-to-end perception workflows that unite object detection, instance segmentation, and monocular depth estimation into interpretable dashboards.",
+      "Building practical perception and AI workflows that unite object detection, segmentation, depth estimation, and interactive evaluation tools.",
     highlights: [
-      "Integrated YOLOv8, YOLOv8-Seg, and MiDaS into unified Streamlit inspection interfaces",
-      "Built preprocessing pipelines utilizing resizing, denoising, CLAHE, and gamma calibration",
+      "Integrated YOLOv8, YOLOv8-Seg, and MiDaS into unified FastAPI and Streamlit interfaces",
+      "Designed AI-assisted workflows including victim detection prioritization and conversational tutoring",
     ],
   },
   {
     period: "Product Engineering",
     role: "Full-Stack Web & Cross-Platform Systems",
-    organization: "Open-Source & Product Prototypes",
+    organization: "Open-Source Software Builds",
     type: "System Engineering",
     description:
-      "Developing responsive web applications, real-time multiplayer experiences, and mobile-to-PC interactive software architectures.",
+      "Engineering responsive web platforms, real-time multiplayer applications, and cross-platform mobile-to-PC software systems.",
     highlights: [
       "Built offline-first analytics platforms with Next.js, TypeScript, Prisma, and SQLite",
-      "Connected Flutter mobile controllers with Python engines and synced web clients via Firebase",
-    ],
-  },
-  {
-    period: "Beyond Code",
-    role: "Visual Documentation & Interactive 3D",
-    organization: "Personal Photography Archive",
-    type: "Visual & Creative",
-    description:
-      "Exploring photography and WebGL spatial rendering to present visual stories alongside engineering work.",
-    highlights: [
-      "Curated a 12-frame visual archive rendered inside a custom Three.js WebGL gallery",
+      "Connected Flutter mobile controllers with Python engines and synced web apps via Firebase",
     ],
   },
 ];

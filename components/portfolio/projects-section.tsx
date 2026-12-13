@@ -12,6 +12,7 @@ import {
   Github,
   Layers,
   Radio,
+  ShieldAlert,
   Sparkles,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -46,7 +47,8 @@ function inferCategory(repo: GitHubRepo): ProjectMeta["category"] {
   if (
     lang === "python" ||
     name.includes("ai") ||
-    name.includes("detection")
+    name.includes("detection") ||
+    name === "resq"
   ) {
     return "AI & Computer Vision";
   }
@@ -107,13 +109,22 @@ async function fetchRepoReadme(
 function ProjectVisualHeader({
   diagramType,
   category,
+  title,
+  className,
 }: {
   diagramType: ProjectMeta["diagramType"];
   category: string;
+  title: string;
+  className?: string;
 }) {
   return (
-    <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-[#CDD4B9] bg-[#263329] p-5 flex flex-col justify-between">
-      {/* Subtle blueprint grid inside header */}
+    <div
+      className={cn(
+        "relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#CDD4B9] bg-[#263329] p-5 flex flex-col justify-between transition-colors duration-300 group-hover:border-[#789575]/80",
+        className
+      )}
+    >
+      {/* Subtle architectural grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-15"
@@ -124,10 +135,13 @@ function ProjectVisualHeader({
         }}
       />
 
-      <div className="relative z-10 flex items-center justify-between">
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[11px] text-[#E5E8CE]">
           {diagramType === "vision" && (
             <Cpu className="h-3 w-3 text-[#789575]" />
+          )}
+          {diagramType === "rescue" && (
+            <ShieldAlert className="h-3 w-3 text-[#789575]" />
           )}
           {diagramType === "tutor" && (
             <Sparkles className="h-3 w-3 text-[#789575]" />
@@ -143,19 +157,39 @@ function ProjectVisualHeader({
           )}
           {category}
         </span>
+
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[#CDD4B9]/70">
+          {title}
+        </span>
       </div>
 
-      {/* Domain-specific schematic graphic (honest architectural preview, not a fabricated screenshot) */}
-      <div className="relative z-10 flex items-center justify-between gap-2 pt-3">
+      {/* Domain-specific system architecture preview */}
+      <div className="relative z-10 pt-3 transition-transform duration-300 group-hover:-translate-y-0.5">
         {diagramType === "vision" && (
-          <div className="grid grid-cols-3 gap-2 w-full">
+          <div className="grid grid-cols-3 gap-2.5 w-full">
             {["YOLOv8 Det", "YOLOv8-Seg", "MiDaS Depth"].map((stage) => (
               <div
                 key={stage}
-                className="rounded-lg border border-white/15 bg-white/8 px-2.5 py-2 text-center"
+                className="rounded-xl border border-white/15 bg-white/8 px-3 py-3 text-center"
               >
-                <div className="mx-auto mb-1 h-1.5 w-6 rounded-full bg-[#789575]" />
-                <span className="font-mono text-[10px] text-[#E5E8CE] block truncate">
+                <div className="mx-auto mb-1.5 h-1.5 w-7 rounded-full bg-[#789575]" />
+                <span className="font-mono text-[11px] text-[#E5E8CE] block truncate">
+                  {stage}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {diagramType === "rescue" && (
+          <div className="grid grid-cols-3 gap-2.5 w-full">
+            {["Scene Input", "Victim Detect", "Rescue Triage"].map((stage) => (
+              <div
+                key={stage}
+                className="rounded-xl border border-white/15 bg-white/8 px-3 py-3 text-center"
+              >
+                <div className="mx-auto mb-1.5 h-1.5 w-7 rounded-full bg-[#789575]" />
+                <span className="font-mono text-[11px] text-[#E5E8CE] block truncate">
                   {stage}
                 </span>
               </div>
@@ -164,14 +198,14 @@ function ProjectVisualHeader({
         )}
 
         {diagramType === "tutor" && (
-          <div className="grid grid-cols-3 gap-2 w-full">
+          <div className="grid grid-cols-3 gap-2.5 w-full">
             {["PDF Context", "AI Dialogue", "Mastery Score"].map((stage) => (
               <div
                 key={stage}
-                className="rounded-lg border border-white/15 bg-white/8 px-2.5 py-2 text-center"
+                className="rounded-xl border border-white/15 bg-white/8 px-3 py-3 text-center"
               >
-                <div className="mx-auto mb-1 h-1.5 w-6 rounded-full bg-[#789575]" />
-                <span className="font-mono text-[10px] text-[#E5E8CE] block truncate">
+                <div className="mx-auto mb-1.5 h-1.5 w-7 rounded-full bg-[#789575]" />
+                <span className="font-mono text-[11px] text-[#E5E8CE] block truncate">
                   {stage}
                 </span>
               </div>
@@ -180,8 +214,8 @@ function ProjectVisualHeader({
         )}
 
         {diagramType === "analytics" && (
-          <div className="flex items-end gap-1.5 w-full h-12 rounded-lg border border-white/15 bg-white/8 px-3 py-2">
-            {[38, 62, 48, 82, 70, 94, 76].map((height, idx) => (
+          <div className="flex items-end gap-2 w-full h-16 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5">
+            {[36, 58, 46, 80, 66, 92, 74].map((height, idx) => (
               <div
                 key={idx}
                 className="flex-1 rounded-sm bg-[#789575]"
@@ -192,14 +226,14 @@ function ProjectVisualHeader({
         )}
 
         {diagramType === "realtime" && (
-          <div className="flex items-center justify-between w-full rounded-lg border border-white/15 bg-white/8 px-3 py-2.5">
+          <div className="flex items-center justify-between w-full rounded-xl border border-white/15 bg-white/8 px-4 py-3.5">
             {["Room Sync", "108 Cards", "Firebase RTDB"].map((node, i) => (
               <React.Fragment key={node}>
-                <span className="font-mono text-[10px] text-[#E5E8CE]">
+                <span className="font-mono text-[11px] text-[#E5E8CE]">
                   {node}
                 </span>
                 {i < 2 && (
-                  <span className="h-px flex-1 mx-2 bg-[#789575]/70" />
+                  <span className="h-px flex-1 mx-2.5 bg-[#789575]/75" />
                 )}
               </React.Fragment>
             ))}
@@ -210,7 +244,13 @@ function ProjectVisualHeader({
   );
 }
 
-function FeaturedProjectCard({ project }: { project: EnrichedProject }) {
+function FeaturedProjectCard({
+  project,
+  isHeroFeature = false,
+}: {
+  project: EnrichedProject;
+  isHeroFeature?: boolean;
+}) {
   const [expanded, setExpanded] = useState(false);
   const [readme, setReadme] = useState<string>("");
   const [loading, setLoading] = useState(false);
@@ -229,37 +269,59 @@ function FeaturedProjectCard({ project }: { project: EnrichedProject }) {
   };
 
   return (
-    <article className="surface-card surface-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
-      <div className="space-y-5">
-        <ProjectVisualHeader
-          diagramType={project.diagramType}
-          category={project.category}
-        />
-
-        <div className="space-y-2.5">
-          <div className="flex items-start justify-between gap-4">
-            <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#263329]">
-              {project.title}
-            </h3>
-            <span className="shrink-0 rounded-full border border-[#789575]/40 bg-[#789575]/12 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#263329]">
-              Featured
-            </span>
-          </div>
-
-          <p className="text-sm leading-relaxed text-[#657264]">
-            {project.summary}
-          </p>
+    <article
+      className={cn(
+        "group surface-card surface-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 h-full",
+        isHeroFeature && "lg:col-span-2"
+      )}
+    >
+      <div
+        className={cn(
+          "gap-6",
+          isHeroFeature
+            ? "grid grid-cols-1 lg:grid-cols-12 items-center"
+            : "flex flex-col flex-1"
+        )}
+      >
+        <div className={cn(isHeroFeature && "lg:col-span-6")}>
+          <ProjectVisualHeader
+            diagramType={project.diagramType}
+            category={project.category}
+            title={project.title}
+          />
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/70 px-2.5 py-1 font-mono text-[11px] font-medium text-[#263329]"
-            >
-              {tech}
-            </span>
-          ))}
+        <div
+          className={cn(
+            "flex flex-col justify-between gap-5",
+            isHeroFeature ? "lg:col-span-6" : "flex-1"
+          )}
+        >
+          <div className="space-y-2.5">
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#263329]">
+                {project.title}
+              </h3>
+              <span className="shrink-0 rounded-full border border-[#789575]/40 bg-[#789575]/12 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#263329]">
+                Featured
+              </span>
+            </div>
+
+            <p className="text-sm leading-relaxed text-[#657264]">
+              {project.summary}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-lg border border-[#CDD4B9] bg-[#E5E8CE]/70 px-2.5 py-1 font-mono text-[11px] font-medium text-[#263329]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -314,7 +376,9 @@ function FeaturedProjectCard({ project }: { project: EnrichedProject }) {
             ) : (
               <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#263329]">
                 {readme.slice(0, 1400)}
-                {readme.length > 1400 ? "\n\n... (view full README on GitHub)" : ""}
+                {readme.length > 1400
+                  ? "\n\n... (view full README on GitHub)"
+                  : ""}
               </pre>
             )}
           </div>
@@ -326,19 +390,19 @@ function FeaturedProjectCard({ project }: { project: EnrichedProject }) {
 
 function CompactProjectCard({ project }: { project: EnrichedProject }) {
   return (
-    <article className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between gap-5">
+    <article className="surface-card surface-card-hover rounded-2xl p-5 flex flex-col justify-between gap-5 h-full">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE] text-[#789575]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#CDD4B9] bg-[#E5E8CE] text-[#789575]">
             <FolderGit2 className="h-4 w-4" />
           </div>
-          <span className="font-mono text-[11px] text-[#657264]">
+          <span className="rounded-md border border-[#CDD4B9]/80 bg-[#E5E8CE]/50 px-2 py-0.5 font-mono text-[11px] text-[#657264]">
             {project.category}
           </span>
         </div>
 
         <div>
-          <h3 className="text-base font-semibold text-[#263329] tracking-tight capitalize">
+          <h3 className="text-base font-semibold text-[#263329] tracking-tight">
             {project.title}
           </h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[#657264] line-clamp-3">
@@ -405,6 +469,7 @@ export function ProjectsSection({ projects }: { projects: GitHubRepo[] }) {
 
     const priorityOrder = [
       "pothole-ai",
+      "ResQ",
       "studio",
       "Trading-Inteligence",
       "Duno",
@@ -491,10 +556,13 @@ export function ProjectsSection({ projects }: { projects: GitHubRepo[] }) {
         {filteredFeatured.length > 0 && (
           <ScrollReveal delay={0.05}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {filteredFeatured.map((project) => (
+              {filteredFeatured.map((project, index) => (
                 <FeaturedProjectCard
                   key={project.repo.id}
                   project={project}
+                  isHeroFeature={
+                    index === 0 && filteredFeatured.length % 2 === 1
+                  }
                 />
               ))}
             </div>
@@ -507,7 +575,7 @@ export function ProjectsSection({ projects }: { projects: GitHubRepo[] }) {
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-[#263329] tracking-tight">
-                  Additional Repositories &amp; Experiments
+                  Additional Repositories
                 </h3>
                 <span className="font-mono text-xs text-[#657264]">
                   {filteredAdditional.length} projects

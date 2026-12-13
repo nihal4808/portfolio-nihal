@@ -65,7 +65,7 @@ export function GitHubStatsSection({ repos }: { repos: GitHubRepo[] }) {
                     @{PROFILE.githubUsername}
                   </h3>
                   <p className="text-xs text-[#657264] mt-0.5">
-                    AI &amp; Full-Stack Developer
+                    {PROFILE.role}
                   </p>
                 </div>
               </div>

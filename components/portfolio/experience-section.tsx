@@ -1,34 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Camera,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-  GraduationCap,
-  Layers,
-  Sparkles,
-} from "lucide-react";
+import React from "react";
+import { Cpu, GraduationCap, Layers, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ACTIVITIES_AND_EXPERIENCE, type ActivityItem } from "@/lib/portfolio-data";
-import { type GalleryImage } from "@/lib/gallery";
-import GalleryDemo from "@/components/gallery-demo";
 
 const TYPE_ICONS: Record<ActivityItem["type"], React.ComponentType<{ className?: string }>> = {
   Education: GraduationCap,
   "Technical Focus": Cpu,
   "System Engineering": Layers,
-  "Visual & Creative": Camera,
 };
 
-export function ExperienceSection({
-  galleryImages,
-}: {
-  galleryImages: GalleryImage[];
-}) {
-  const [showGallery, setShowGallery] = useState(false);
-
+export function ExperienceSection() {
   return (
     <section
       id="experience"
@@ -43,18 +26,18 @@ export function ExperienceSection({
                 04 / Experience &amp; Activities
               </div>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#263329]">
-                Education, technical focus, and creative engineering.
+                Education, technical focus, and system engineering.
               </h2>
             </div>
             <p className="text-sm text-[#657264] max-w-sm leading-relaxed">
-              Academic foundation in AI &amp; Data Engineering alongside hands-on
+              Academic foundation in AI &amp; Data Science alongside hands-on
               computer vision and full-stack software development.
             </p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal delay={0.05}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {ACTIVITIES_AND_EXPERIENCE.map((item) => {
               const Icon = TYPE_ICONS[item.type] ?? Sparkles;
               return (
@@ -106,48 +89,6 @@ export function ExperienceSection({
             })}
           </div>
         </ScrollReveal>
-
-        {/* Interactive Visual Archive / Photography Gallery */}
-        {galleryImages.length > 0 && (
-          <ScrollReveal delay={0.08}>
-            <div className="rounded-3xl border border-[#CDD4B9] bg-[#263329] p-6 sm:p-8 text-white">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#CDD4B9]">
-                    <Camera className="h-3.5 w-3.5 text-[#789575]" />
-                    Visual Archive · {galleryImages.length} Frames
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
-                    Photography &amp; Interactive 3D Gallery
-                  </h3>
-                  <p className="text-sm text-[#CDD4B9] max-w-xl">
-                    Explore my personal photography collection rendered in a
-                    Three.js spatial canvas.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setShowGallery((prev) => !prev)}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#789575] px-5 py-3 text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#647F61] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#789575]"
-                >
-                  {showGallery ? "Hide 3D Gallery" : "Explore 3D Gallery"}
-                  {showGallery ? (
-                    <ChevronUp className="h-4 w-4" />
-                  ) : (
-                    <ChevronDown className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-
-              {showGallery && (
-                <div className="mt-6">
-                  <GalleryDemo images={galleryImages} />
-                </div>
-              )}
-            </div>
-          </ScrollReveal>
-        )}
       </div>
     </section>
   );

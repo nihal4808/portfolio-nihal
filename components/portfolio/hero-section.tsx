@@ -44,7 +44,7 @@ const PIPELINES: Record<
       {
         step: "03",
         title: "Severity Output",
-        detail: "Fused classification surfaced via interactive Streamlit UI",
+        detail: "Fused classification surfaced via FastAPI & Streamlit UI",
       },
     ],
   },
@@ -60,7 +60,7 @@ const PIPELINES: Record<
       {
         step: "02",
         title: "Logic & APIs",
-        detail: "TypeScript services, Python REST APIs & AI integrations",
+        detail: "TypeScript services, FastAPI backends & AI integrations",
       },
       {
         step: "03",
@@ -90,7 +90,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative pt-12 pb-20 md:pt-20 md:pb-28 px-4 sm:px-6 overflow-hidden"
+      className="relative pt-10 pb-20 md:pt-16 md:pb-28 px-4 sm:px-6 overflow-hidden"
     >
       {/* Subtle architectural grid backdrop */}
       <div
@@ -99,32 +99,32 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-7"
+            className="lg:col-span-7 space-y-6"
           >
             {/* Status Eyebrow */}
-            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#CDD4B9] bg-[#F1F2E5] px-4 py-1.5 text-xs font-medium text-[#657264]">
-              <span className="h-2 w-2 rounded-full bg-[#789575]" />
-              <span>{PROFILE.name}</span>
-              <span aria-hidden="true" className="text-[#CDD4B9]">
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl sm:rounded-full border border-[#CDD4B9] bg-[#F1F2E5] px-4 py-1.5 text-xs font-medium text-[#657264]">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#789575]" />
+              <span className="text-[#263329] font-semibold">
+                {PROFILE.degree}
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline text-[#CDD4B9]">
                 •
               </span>
-              <span className="text-[#263329] font-semibold">
-                {PROFILE.institution}
-              </span>
+              <span>{PROFILE.institution}</span>
             </div>
 
             {/* Main Headline */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#657264]">
                 {PROFILE.role}
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-[#263329] leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-tight text-[#263329] leading-[1.08]">
                 Engineering{" "}
                 <span className="font-serif italic font-normal text-[#789575]">
                   intelligent
@@ -139,7 +139,7 @@ export function HeroSection() {
               <span className="font-semibold text-[#263329]">
                 {PROFILE.name}
               </span>
-              , a final-year AI &amp; Data Engineering developer focused on
+              , a final-year {PROFILE.degree} student and developer focused on
               computer vision, applied machine learning, and full-stack web
               development. I turn deep learning pipelines and real-time systems
               into clean, dependable applications.
@@ -173,13 +173,13 @@ export function HeroSection() {
             </div>
 
             {/* Socials & Location */}
-            <div className="flex flex-wrap items-center gap-5 pt-3 border-t border-[#CDD4B9]/80">
+            <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[#CDD4B9]/80">
               <div className="flex items-center gap-2.5">
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#CDD4B9] bg-[#F1F2E5] px-3.5 py-2 text-xs font-medium text-[#263329] transition-colors hover:border-[#789575] hover:text-[#789575]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#CDD4B9] bg-[#F1F2E5] px-3.5 py-2 text-xs font-medium text-[#263329] transition-colors hover:border-[#789575] hover:text-[#789575]"
                 >
                   <Github className="h-3.5 w-3.5" />
                   GitHub
@@ -188,7 +188,7 @@ export function HeroSection() {
                   href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#CDD4B9] bg-[#F1F2E5] px-3.5 py-2 text-xs font-medium text-[#263329] transition-colors hover:border-[#789575] hover:text-[#789575]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#CDD4B9] bg-[#F1F2E5] px-3.5 py-2 text-xs font-medium text-[#263329] transition-colors hover:border-[#789575] hover:text-[#789575]"
                 >
                   <Linkedin className="h-3.5 w-3.5" />
                   LinkedIn
@@ -225,8 +225,8 @@ export function HeroSection() {
                   <p className="text-base font-semibold text-[#263329] truncate">
                     {PROFILE.name}
                   </p>
-                  <p className="text-xs text-[#657264] mt-0.5">
-                    {PROFILE.headlineRole}
+                  <p className="text-xs text-[#657264] mt-0.5 truncate">
+                    {PROFILE.role}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <span className="rounded-md bg-[#F1F2E5] border border-[#CDD4B9] px-2 py-0.5 font-mono text-[11px] text-[#263329]">

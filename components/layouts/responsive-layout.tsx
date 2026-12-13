@@ -1,6 +1,5 @@
 import React from "react";
 import type { GitHubRepo } from "@/components/projects";
-import type { GalleryImage } from "@/lib/gallery";
 import { Navbar } from "@/components/portfolio/navbar";
 import { HeroSection } from "@/components/portfolio/hero-section";
 import { AboutSection } from "@/components/portfolio/about-section";
@@ -11,13 +10,7 @@ import { ExperienceSection } from "@/components/portfolio/experience-section";
 import { ContactSection } from "@/components/portfolio/contact-section";
 import { Footer } from "@/components/portfolio/footer";
 
-export function ResponsiveLayout({
-  projects,
-  galleryImages,
-}: {
-  projects: GitHubRepo[];
-  galleryImages: GalleryImage[];
-}) {
+export function ResponsiveLayout({ projects }: { projects: GitHubRepo[] }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#E5E8CE] text-[#263329]">
       <Navbar />
@@ -27,7 +20,7 @@ export function ResponsiveLayout({
         <SkillsSection />
         <ProjectsSection projects={projects} />
         <GitHubStatsSection repos={projects} />
-        <ExperienceSection galleryImages={galleryImages} />
+        <ExperienceSection />
         <ContactSection />
       </main>
       <Footer />

@@ -25,11 +25,12 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Muhammed Nihal KP — AI & Data Science Developer",
   description:
-    "Portfolio of Muhammed Nihal KP, an AI & Data Engineering developer building computer vision pipelines, intelligent systems, and full-stack software products.",
+    "Portfolio of Muhammed Nihal KP, B.Tech Artificial Intelligence & Data Science student at MES College of Engineering, Kuttippuram, building computer vision pipelines, intelligent systems, and full-stack software products.",
   keywords: [
     "Muhammed Nihal KP",
-    "AI Developer",
-    "Data Science",
+    "AI & Data Science Developer",
+    "B.Tech Artificial Intelligence & Data Science",
+    "MES College of Engineering Kuttippuram",
     "Machine Learning",
     "Computer Vision",
     "Next.js",

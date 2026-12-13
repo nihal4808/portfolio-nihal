@@ -28,7 +28,7 @@ const FOCUS_AREAS = [
     icon: Cpu,
     title: "Applied ML Workflows",
     description:
-      "Wrapping ML models inside usable developer APIs, Streamlit dashboards, and automated evaluation interfaces.",
+      "Wrapping ML models inside FastAPI endpoints, Streamlit dashboards, and automated evaluation interfaces.",
   },
 ];
 
@@ -58,7 +58,11 @@ export function AboutSection() {
                   <span className="font-semibold text-[#263329]">
                     {PROFILE.name}
                   </span>
-                  , a final-year AI &amp; Data Engineering student at{" "}
+                  , a final-year{" "}
+                  <span className="font-semibold text-[#263329]">
+                    {PROFILE.degree}
+                  </span>{" "}
+                  student at{" "}
                   <span className="font-semibold text-[#263329]">
                     {PROFILE.institution}
                   </span>
@@ -66,10 +70,11 @@ export function AboutSection() {
                 </p>
                 <p>
                   My work sits at the intersection of artificial intelligence,
-                  computer vision, and full-stack product development. Rather
-                  than keeping models isolated in notebooks, I focus on building
-                  complete systems—from preprocessing and inference pipelines to
-                  clean web and cross-platform interfaces.
+                  data science, computer vision, and full-stack software
+                  development. Rather than keeping models isolated in notebooks,
+                  I focus on building complete systems—from preprocessing and
+                  inference pipelines to clean web and cross-platform
+                  interfaces.
                 </p>
               </div>
 
@@ -84,7 +89,7 @@ export function AboutSection() {
                       {PROFILE.institution}
                     </p>
                     <p className="text-xs text-[#657264]">
-                      Final-Year AI &amp; Data Engineering
+                      {PROFILE.degree}
                     </p>
                   </div>
                 </div>
@@ -98,7 +103,7 @@ export function AboutSection() {
                       {PROFILE.location}
                     </p>
                     <p className="text-xs text-[#657264]">
-                      Open to AI/ML &amp; Full-Stack roles
+                      {PROFILE.role} · Open to AI/ML &amp; Full-Stack roles
                     </p>
                   </div>
                 </div>

@@ -1,12 +1,8 @@
 import { fetchGitHubProjects } from "@/components/projects";
-import { fetchGalleryImages } from "@/lib/gallery";
 import { ResponsiveLayout } from "@/components/layouts/responsive-layout";
 
 export default async function Home() {
-    const projects = await fetchGitHubProjects('nihal4808');
-    const galleryImages = await fetchGalleryImages();
+  const projects = await fetchGitHubProjects("nihal4808");
 
-    return (
-        <ResponsiveLayout projects={projects} galleryImages={galleryImages} />
-    );
+  return <ResponsiveLayout projects={projects} />;
 }
